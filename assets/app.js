@@ -656,6 +656,26 @@ function initCommunity() {
 }
 
 /* ============================================================
+   Segmented panels (Health, Community)
+   ============================================================ */
+function initSegmented() {
+  $$(".segmented").forEach((group) => {
+    const container = group.parentElement;
+    group.addEventListener("click", (e) => {
+      const btn = e.target.closest(".seg");
+      if (!btn) return;
+      $$(".seg", group).forEach((b) => {
+        b.classList.toggle("is-active", b === btn);
+        b.setAttribute("aria-selected", b === btn ? "true" : "false");
+      });
+      $$(":scope > .panel", container).forEach((p) => {
+        p.classList.toggle("is-active", p.dataset.panel === btn.dataset.panel);
+      });
+    });
+  });
+}
+
+/* ============================================================
    Boot
    ============================================================ */
 document.addEventListener("DOMContentLoaded", () => {
