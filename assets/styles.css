@@ -398,6 +398,23 @@ input:focus, select:focus, button:focus-visible, a:focus-visible {
   .bottomnav a.is-active { color: var(--ink); }
 }
 
+@media (max-width: 640px) {
+  .chip { padding: .6rem .95rem; min-height: 44px; }
+  .seg { padding: .65rem 1rem; min-height: 44px; }
+  .btn-small { padding: .6rem .95rem; min-height: 44px; }
+  .icon-btn { min-width: 44px; min-height: 44px; }
+  .search-wrap.search-lg { max-width: none; }
+  .compare-card { padding: .85rem .9rem; }
+  .compare-card h3 { overflow-wrap: anywhere; }
+  .compare-row { grid-template-columns: minmax(0, 1fr) auto; gap: .25rem .6rem; padding: .6rem .1rem; }
+  .compare-shop { grid-column: 1; min-width: 0; }
+  .compare-price { grid-column: 2; text-align: right; }
+  .compare-delivery { grid-column: 1 / -1; }
+  .compare-buy { grid-column: 1 / -1; }
+  .compare-buy .btn { width: 100%; }
+  .compare-src { grid-column: 1 / -1; }
+}
+
 @media (max-width: 560px) {
   .pet-form, .booking-form { grid-template-columns: 1fr; }
   .quick-grid { grid-template-columns: 1fr 1fr; }
