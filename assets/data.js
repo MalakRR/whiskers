@@ -753,19 +753,181 @@ const TIPS = [
   "A new collar needs two fingers of room underneath, and a check that the tag still reads clearly."
 ];
 
-const PRODUCTS = [
-  { id: "p1", name: "Grain-free chicken kibble, 2 kg", brand: "Pawly", price: 640, cat: "Essentials", art: "🥣" },
-  { id: "p2", name: "Salmon wet food, 12 pouches", brand: "Miso Pet", price: 420, cat: "Essentials", art: "🐟" },
-  { id: "p3", name: "Dental chews, 14 pack", brand: "Bright Bite", price: 180, cat: "Essentials", art: "🦴" },
-  { id: "p4", name: "Soft mesh harness", brand: "Walkwell", price: 350, cat: "Style", art: "🦺" },
-  { id: "p5", name: "Bow tie collar", brand: "Whiskers Studio", price: 220, cat: "Style", art: "🎀" },
-  { id: "p6", name: "Cave bed, washable", brand: "Nook", price: 890, cat: "Style", art: "🛏️" },
-  { id: "p7", name: "Smart GPS collar (pre-order)", brand: "Whiskers", price: 2400, cat: "Tech", art: "📡" },
-  { id: "p8", name: "Automatic feeder, 4 L", brand: "Pawly", price: 1750, cat: "Tech", art: "⏲️" },
-  { id: "p9", name: "Pet camera with treat toss", brand: "Nook", price: 2100, cat: "Tech", art: "📷" },
-  { id: "p10", name: "Clumping litter, 10 L", brand: "Pawly", price: 260, cat: "Essentials", art: "🧴" },
-  { id: "p11", name: "Travel carrier, airline size", brand: "Nook", price: 720, cat: "Style", art: "🧳" },
-  { id: "p12", name: "Dental kit: brush and paste", brand: "Bright Bite", price: 240, cat: "Essentials", art: "🪥" }
+/* Real Egyptian pet shops, opened and priced on 22 Dec 2026.
+   Every product URL below was opened and the price read off that page.
+   kind: shop = online checkout, storefront = in store only, social = no website,
+   branch = same catalogue as another shop, noproducts = shop verified but no product link. */
+const SHOP_CHECKED = "22 December 2026";
+
+const STORES = [
+  {
+    name: "Amin Pet Shop", city: "Cairo", area: "Maadi",
+    address: "76 Road 9, Maadi", site: "https://aminpetshop.com", kind: "shop",
+    order: "Online checkout, or phone 01117776937", delivery: "Same day inside Maadi. Cairo and Giza flat 100 EGP. Other governorates quoted per order.",
+    products: [{name: "Purina Pro Plan Medium Adult Chicken 3 KG", price: "2,100.00", url: "https://aminpetshop.com/products/purina-pro-plan-medium-adult-everyday-nutrition-rich-in-chicken-dry-dog-food-3-kg"}, {name: "Purina Pro Plan Adult RENAL PLUS Chicken 3 KG", price: "2,500.00", url: "https://aminpetshop.com/products/purina-pro-plan-adult-renal-plus-rich-in-chicken-dry-cat-food-3-kg"}, {name: "SaniCat Litter Active White Fragrance Free Ultra Clumping 10L", price: "680", url: "https://aminpetshop.com/products/sanicat-cat-litter-active-white-10l"}]
+  },
+  {
+    name: "Pets Zone", city: "Cairo", area: "Maadi",
+    address: "Maadi Store, Cairo (no street address published)", site: "https://petszone-eg.com", kind: "shop",
+    order: "Online checkout, or WhatsApp 01103830072", delivery: "Same-day in Cairo and Giza for orders before 1 PM",
+    products: [{name: "Double-Sided Metal Pet Grooming Comb - Red & Black", price: "81", url: "https://petszone-eg.com/products/double-sided-metal-pet-grooming-comb-red-black"}, {name: "Coolcat Reflective Dog Harness & Rope Leash Set - Blue & Silver", price: "135", url: "https://petszone-eg.com/products/coolcat-reflective-dog-harness-rope-leash-set-blue-silver"}, {name: "Aleef Adult Cat Dry Food 1Kg", price: "117", url: "https://petszone-eg.com/products/aleef-adult-cat-dry-food-1kg"}]
+  },
+  {
+    name: "The Pet Factory", city: "Cairo", area: "Maadi",
+    address: "Maadi and Sheikh Zayed branches (no street address published)", site: "https://thepetfactory.net", kind: "shop",
+    order: "Online checkout, or collect from a branch", delivery: "Free over 1,500 EGP in Cairo and Giza, other governorates charged",
+    products: [{name: "Virbac Neutered & Entire Cat Dry Food with Salmon - 3 kg", price: "2,995.00", url: "https://thepetfactory.net/products/virbac-neutered-entire-cat-dry-food-with-salmon-3-kg"}, {name: "Claw Cat Litter, 5 L", price: "160.00", url: "https://thepetfactory.net/products/claw-cat-litter-5-l"}, {name: "Naomi Dog Toys", price: "475.00", url: "https://thepetfactory.net/products/naomi-dog-toys"}]
+  },
+  {
+    name: "PZ - The Pet Club", city: "Cairo", area: "Maadi",
+    address: "4/1 Lasilky St, Ezbet Fahmy, Maadi", site: "https://pzegypt.com", kind: "shop",
+    order: "Online checkout, or phone 01066646631", delivery: "Not stated on the site",
+    products: [{name: "Compy Junior Supreme 1.5Kg", price: "300.00", url: "https://pzegypt.com/product/compy-junior-supreme-1-5kg/"}, {name: "Cat Tent & Tunnel", price: "700.00", url: "https://pzegypt.com/product/cat-tent-tunnel/"}]
+  },
+  {
+    name: "Pets Town Center", city: "Cairo", area: "Maadi",
+    address: "25 St 199, Degla, Maadi", site: "https://petstown.org", kind: "storefront",
+    order: "In store, or phone 01060971628", delivery: "No online ordering and no published product prices",
+    products: []
+  },
+  {
+    name: "7 Pets", city: "Cairo", area: "Nasr City",
+    address: "Omar Ibn Al Khattab St, behind City Stars, Nasr City", site: "https://www.7pets.net", kind: "shop",
+    order: "Online checkout, or phone 01012241838", delivery: "Not stated on the site. Nine branches around Cairo.",
+    products: [{name: "Animal Life Adult Medium & Large 5 KG", price: "620", url: "https://www.7pets.net/product/animal-life-adult-medium-large-5-kg"}, {name: "Bentsandy Litter Natural 5 Liter", price: "165", url: "https://www.7pets.net/product/bentsandy-litter-with-lavender-5-liter"}]
+  },
+  {
+    name: "Pets Home Egypt", city: "Cairo", area: "Nasr City",
+    address: "5 Mubarak St, off Asmaa Fahmi St, Ard El Golf, Nasr City", site: "https://petshome.com.eg", kind: "shop",
+    order: "Online checkout, or phone 012276214040", delivery: "Delivery in 24 hours",
+    products: [{name: "Royal Canin Urinary Feline SO - 7KG", price: "5,675", url: "https://petshome.com.eg/product/royal-canin-urinary-feline-so-7kg/"}, {name: "Royal Canin Siamese 2kg", price: "1,875", url: "https://petshome.com.eg/product/royal-canin-siamese-2kg/"}, {name: "Royal Canin Urinary Care - 400gm", price: "600", url: "https://petshome.com.eg/product/royal-canin-urinary-care-400gm/"}]
+  },
+  {
+    name: "Pets Paradise", city: "Cairo", area: "Nasr City",
+    address: "12 Abbas El Akkad St, facing the International Park, Nasr City", site: "", kind: "social",
+    order: "In store only. No website: the shop appears only in business directories.", delivery: "",
+    products: []
+  },
+  {
+    name: "Zima Pets Center", city: "Cairo", area: "New Cairo",
+    address: "Dana Mall 1, Fifth Settlement, behind New Cairo Court", site: "https://zimapets.com", kind: "shop",
+    order: "Online checkout, or sales team 01007223289", delivery: "New Cairo within 60 min, Rehab City within 45 min, Madinaty within 60 min",
+    products: [{name: "Purina Friskies Cat Dry Food Adult Salmon 1.7kg", price: "470", url: "https://zimapets.com/products/purina-friskies-cat-dry-food-adult-salmon-1-7kg"}, {name: "Hill's Science Plan Adult Salmon Cat Food 1.5kg", price: "1,590.00", url: "https://zimapets.com/products/hills-science-plan-cat-dry-food-adult-salmon-1-5kg"}, {name: "Royal Canin Cat Dry Food adult Savour Exigent 2kg", price: "2,030", url: "https://zimapets.com/products/royal-canin-cat-dry-food-adult-savour-exigent-2kg"}, {name: "Groovy Daily Delight Poultry Cat Dry Food 1kg", price: "155.00", url: "https://zimapets.com/products/groovy-cat-dry-food-daily-delight-with-poultry-1kg"}]
+  },
+  {
+    name: "Pets Land", city: "Cairo", area: "New Cairo",
+    address: "New Cairo (no street address published)", site: "https://petsland-egy.com", kind: "shop",
+    order: "Online checkout, or phones 0220214160 / 01515303619", delivery: "Free in Cairo, Giza and Alexandria on orders over 2,999 EGP",
+    products: [{name: "Bonita Chicken Pate Kitten Wet Food 400g", price: "100", url: "https://petsland-egy.com/products/bonita-chicken-pate-kitten-wet-food-400g"}, {name: "Groovy Classic Pate Kitten Beef Wet Food 400g", price: "50", url: "https://petsland-egy.com/products/groovy-classic-pate-kitten-beef-wet-food-400g"}, {name: "Frog Hoodie", price: "600", url: "https://petsland-egy.com/products/frog-hoodie"}]
+  },
+  {
+    name: "7 Pets New Cairo", city: "Cairo", area: "New Cairo",
+    address: "34a Mohamed Naguib Axis, Al-Rehab Rd from 90th St, inside Silver Star Mall", site: "https://www.7pets.net", kind: "branch",
+    order: "Online checkout, or phone 01012241838", delivery: "Same catalogue as the Nasr City 7 Pets, so its products are listed once above",
+    products: []
+  },
+  {
+    name: "Pets Zone Katamya", city: "Cairo", area: "New Cairo",
+    address: "Katamya store, Cairo (no street address published)", site: "https://petszone-eg.com", kind: "branch",
+    order: "Online checkout, or WhatsApp 01103830072", delivery: "Same catalogue as the Maadi Pets Zone, so its products are listed once above",
+    products: []
+  },
+  {
+    name: "PAWS Egypt", city: "Cairo", area: "El Shorouk",
+    address: "Value Mall, Ground Floor, Al Sherouk City", site: "https://pawsegypt.com/en/shop", kind: "noproducts",
+    order: "Online checkout", delivery: "Premium products delivered across Cairo",
+    products: []
+  },
+  {
+    name: "Raven Pet Store", city: "Alexandria", area: "Alexandria",
+    address: "23 Sidigaber St, Sporting Tram, Alexandria", site: "https://www.ravenpetstore.com", kind: "shop",
+    order: "Online checkout, WhatsApp, or phone 01552411517", delivery: "Across Egypt",
+    products: [{name: "Catzone Cat Litter", price: "185", url: "https://www.ravenpetstore.com/products/catzone-10kg"}, {name: "Mio Cat Litter 10L", price: "340", url: "https://www.ravenpetstore.com/products/mio-cat-litter-10l"}, {name: "Turntable Cat Toy With Double Plume", price: "280", url: "https://www.ravenpetstore.com/products/turntable-cat-toy-with-double-plume"}]
+  },
+  {
+    name: "Vet Store", city: "Alexandria", area: "Alexandria",
+    address: "Alexandria (street address not published)", site: "https://omnimaxco.com", kind: "shop",
+    order: "Online checkout", delivery: "Across Egypt",
+    products: [{name: "Vitara 30ml", price: "125,00", url: "https://omnimaxco.com/product/vitara-30ml/"}, {name: "NexGard 10-25kg", price: "575", url: "https://omnimaxco.com/product/nexgard-10-25kg"}, {name: "Frontline Combo cats - one ampoule", price: "590", url: "https://omnimaxco.com/product/frontline-combo-cats-one-ampoule"}]
+  },
+  {
+    name: "Pet Yard", city: "Alexandria", area: "Alexandria",
+    address: "Alexandria (no website found, directory listings only)", site: "", kind: "social",
+    order: "In store only. No website: the shop appears only in directories.", delivery: "",
+    products: []
+  },
+  {
+    name: "Pets Mall", city: "Giza", area: "6th of October City",
+    address: "938 Magles El Dawla St, District 3, 6th of October, Giza", site: "https://pets-mall.net", kind: "shop",
+    order: "Online checkout, or phone 01200090899", delivery: "Not stated on the site",
+    products: [{name: "Pawsome Frozen Mafroom with Nasayer pet food 1kg", price: "125.00", url: "https://pets-mall.net/product/pawsome-frozen-mafroom-with-nasayer-pet-food-1kg/"}, {name: "LEO Frozen pet food for Chicken & Veggies (500 g)", price: "40.00", url: "https://pets-mall.net/product/leo-frozen-pet-food-for-chicken-veggies-500-g/"}]
+  },
+  {
+    name: "Sham Pets", city: "Giza", area: "6th of October City",
+    address: "Rana Mall St., 3rd District, 6th of October City", site: "https://shampets-eg.com", kind: "shop",
+    order: "Online checkout, or phone 01066506665", delivery: "Not stated on the site. Also a vet clinic.",
+    products: [{name: "Royal Canin Care Digestive Sensitive Care Adult Cat Wet Food in Gravy 85g", price: "155,00", url: "https://shampets-eg.com/shop/royal-canin-digestive-care85g/"}, {name: "Royal Canin Kitten in Gravy Pouch Cats Wet Food 85 gr", price: "130,00", url: "https://shampets-eg.com/shop/royal-canin-kitten-gravy/"}]
+  },
+  {
+    name: "Petland EG", city: "Giza", area: "6th of October City",
+    address: "6 October City", site: "https://petlandeg.com", kind: "shop",
+    order: "Online checkout, or phone 01227490608", delivery: "Fast delivery of pet brands across Egypt",
+    products: [{name: "Keke Supreme Sterilized Adult Cat Dry Food 1.5KG", price: "510", url: "https://petlandeg.com/shop/keke-supreme-sterilized-adult-cat-dry-food-1-5kg/"}, {name: "Bestpet Mix With Chicken & Lamb & Fish Adult Cats Dry Food 1KG", price: "300", url: "https://petlandeg.com/shop/bestpet-mix-chicken-lamb-and-fish-adult-cat-dry-food-1kg/"}]
+  },
+  {
+    name: "Alpha Pet Store", city: "Hurghada", area: "Hurghada",
+    address: "Hurghada (no street address published)", site: "https://alphapeteg.com", kind: "shop",
+    order: "Online checkout", delivery: "Hurghada, Gouna and Makadi",
+    products: [{name: "Aleef Dry Dog Food for Adult Small Breeds (2kg)", price: "220,00", url: "https://alphapeteg.com/product/aleef-dry-dog-food-for-adult-small-breeds-2kg/"}, {name: "Purina Cat Chow Adult with Salmon Dry Cat Food (1.5KG)", price: "550", url: "https://alphapeteg.com/product/purina-cat-chow-adult-with-salmon-dry-cat-food-1-5kg"}, {name: "Alpha Adult Cat Dry Food with Chicken (1Kg)", price: "185,00", url: "https://alphapeteg.com/product/alpha-adult-cat-dry-food-with-chicken-1kg/"}]
+  },
+  {
+    name: "Yappy Pet Store", city: "Hurghada", area: "Hurghada",
+    address: "El-Kawther, Hurghada", site: "https://yappypet.net", kind: "shop",
+    order: "Order by phone 01027775225 or in store", delivery: "Across Hurghada, free over 5,000 EGP",
+    products: [{name: "Gro Dry Food for Adult Dogs, Large & Medium Breeds, 20Kg", price: "1,700", url: "https://yappypet.net/product/gro-dry-food-for-adult-dogs-large-medium-breeds-20kg/"}, {name: "Marvy Adult Cat Food With Chicken 1kg", price: "100", url: "https://yappypet.net/product/marvy-adult-cat-food-with-chicken-1kg/"}, {name: "Reflex Plus Adult Cat Wet Food with Duck & Rabbit Chunks in Gravy 85g", price: "50", url: "https://yappypet.net/product/reflex-plus-adult-cat-wet-food-with-duck-rabbit-chunks-in-gravy-85g/"}]
+  },
+  {
+    name: "Zoo Food", city: "Hurghada", area: "Hurghada",
+    address: "Metro Street, El Kawther, Hurghada, Red Sea", site: "https://zoofood.online", kind: "shop",
+    order: "Online checkout, or phone 01127669992", delivery: "Local delivery in Hurghada plus in-store support",
+    products: [{name: "GEMON High Premium Chunks Salmon & Shrimps Cat Wet Food 415g", price: "105,00", url: "https://zoofood.online/shop/gemon-high-premium-chunks-salmonshrimps-cat-wet-food-415g/"}, {name: "Wooden litter Simba 15L", price: "210,00", url: "https://zoofood.online/shop/wooden-litter-simba-15l/"}, {name: "Royal Canin Cat Renal Chicken 85g", price: "155,00", url: "https://zoofood.online/shop/royal-canin-cat-renal-chicken-85g/"}]
+  },
+  {
+    name: "Happet", city: "Egypt", area: "Nationwide delivery",
+    address: "Online only, cash on delivery", site: "https://happet.net", kind: "shop",
+    order: "Online checkout", delivery: "Cairo and Giza same day before 1 PM; outside Cairo and Giza 100 EGP, 2-3 working days",
+    products: [{name: "Josera JosiCat Cat Dry Food Adult Tasty Beef - 1.9kg", price: "550", url: "https://happet.net/en/products/josera-josicat-cat-dry-food-adult-tasty-beef-1-9kg"}, {name: "Ecofarm Cat Wet Food Adult Chunks With Heart In Gravy Can 400g", price: "90", url: "https://happet.net/en/products/ecofarm-cat-wet-food-adult-chunks-with-heart-in-gravy-can-400g"}, {name: "Best Pet Cat Wet Food Adult Sterilised Salmon - Can 400g", price: "85", url: "https://happet.net/en/products/best-pet-cat-wet-food-adult-sterilised-salmon-can-400g"}]
+  },
+  {
+    name: "RafeeQy", city: "Egypt", area: "Nationwide delivery",
+    address: "Online only, cash on delivery", site: "https://rafeeqyshop.com", kind: "shop",
+    order: "Online checkout", delivery: "27 governorates, Cairo and Giza 80 EGP, up to 140 EGP for the far south and Sinai",
+    products: [{name: "Electric Spinning Cat Toy 2-in-1, Automatic Rotating Teaser Wand with Bell & Ball Track", price: "299.00", url: "https://rafeeqyshop.com/products/electric-spinning-cat-toy-teaser-wand-ball-track"}, {name: "Stainless Steel Dog Bowl 34 cm with Anti-Slip Rubber Base", price: "279.00", url: "https://rafeeqyshop.com/products/stainless-steel-dog-bowl-34cm-anti-slip"}, {name: "Cat Self Groomer with Catnip, Pink Soft Rubber Brush", price: "189.00", url: "https://rafeeqyshop.com/products/cat-self-groomer-catnip-pink-corner-wall-cage"}]
+  },
+  {
+    name: "I Pets", city: "Egypt", area: "Nationwide delivery",
+    address: "Online, WhatsApp 01044777124, cash on delivery or InstaPay", site: "https://ipets-store.com", kind: "noproducts",
+    order: "Shop online", delivery: "All governorates, Cairo and Giza within 48 hours",
+    products: []
+  },
+  {
+    name: "Vet Egypt", city: "Egypt", area: "Nationwide delivery",
+    address: "Online, order confirmed on WhatsApp", site: "https://vetegypt.com", kind: "noproducts",
+    order: "Shop online", delivery: "Every governorate, shipping 70-150 EGP",
+    products: []
+  },
+  {
+    name: "PetsEgypt", city: "Egypt", area: "Nationwide delivery",
+    address: "Online checkout", site: "https://petsegypt.com", kind: "noproducts",
+    order: "Shop online", delivery: "Same day in selected Cairo areas before 1 PM, free over 2,000 EGP in covered areas",
+    products: []
+  },
+  {
+    name: "Pawsket", city: "Egypt", area: "Greater Cairo",
+    address: "Online checkout", site: "https://pawsket.com", kind: "noproducts",
+    order: "Shop online", delivery: "Greater Cairo selected areas only, delivery fee confirmed at checkout",
+    products: []
+  },
 ];
 
 const FIRST_AID = [
