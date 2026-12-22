@@ -44,10 +44,6 @@
     <a class="tab" data-tab="safety" href="#/safety">Safety</a>
     <a class="tab" data-tab="community" href="#/community">Community</a>
   </nav>
-
-  <button class="cart-btn" id="cart-btn" type="button" aria-label="Open cart">
-    <svg class="icon" aria-hidden="true"><use href="#i-cart"/></svg><span class="cart-count" id="cart-count">0</span>
-  </button>
 </header>
 
 <main id="app">
@@ -273,18 +269,16 @@
   <section class="view" id="view-shop" data-view="shop">
     <header class="view-head">
       <p class="eyebrow">The Market</p>
-      <h1>Everything they need, chosen with care.</h1>
-      <p class="lede">Essentials, style and tech from brands we trust. The smart collar is coming with the GPS tracking release.</p>
+      <h1>Real shops, real prices.</h1>
+      <p class="lede">Food, litter and supplies from Egyptian pet shops that actually sell them. Buy opens the product on the shop's own site, so the order, the payment and the delivery are theirs, not ours.</p>
     </header>
 
-    <div class="chips" id="shop-chips" role="tablist" aria-label="Product categories"></div>
+    <p class="result-count" id="shop-checked">Prices and stock come from each shop and were checked on 22 December 2026. They change, so the price on the shop's page is the one that counts.</p>
+    <div class="chips" id="shop-chips" role="tablist" aria-label="Filter shops by area"></div>
     <div class="product-grid" id="product-grid"></div>
 
-    <div class="card cart-card" id="cart-card">
-      <div class="card-head"><h2>Your basket</h2><span class="pill pill-soft" id="cart-total">0 EGP</span></div>
-      <ul class="cart-list" id="cart-list"></ul>
-      <p class="fineprint">Sample catalogue for the demo. Prices are illustrative and no order is placed.</p>
-    </div>
+    <h2 class="section-title">All shops</h2>
+    <div class="vet-grid" id="store-grid"></div>
   </section>
 
   <!-- ===================== SAFETY ===================== -->
