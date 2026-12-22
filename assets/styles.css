@@ -113,7 +113,7 @@ main { max-width: 1120px; margin: 0 auto; padding: clamp(1rem, 3vw, 2.5rem) clam
 }
 .btn:active { transform: translateY(1px); }
 .btn-primary { background: var(--sage); color: #FFFFFF; box-shadow: 0 6px 16px rgba(200, 45, 127, .35); }
-.btn-primary:hover { background: #8fa963; }
+.btn-primary:hover { background: #B0266E; }
 .btn-ghost { background: transparent; border-color: var(--line); color: var(--ink); }
 .btn-ghost:hover { background: rgba(74, 21, 75, .06); }
 .btn-small { padding: .45rem .85rem; font-size: .88rem; }
