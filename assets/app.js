@@ -180,7 +180,7 @@ function replyLater(log, text) {
   }, 700);
 }
 
-const QUICK_QUESTIONS = ["My cat is not eating", "Vaccine schedule", "Book a grooming", "It is an emergency"];
+const QUICK_QUESTIONS = ["My pet is not eating", "Vaccine schedule", "Book a grooming", "It is an emergency"];
 
 function initChat() {
   const log = $("#chat-log");
