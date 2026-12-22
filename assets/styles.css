@@ -255,6 +255,10 @@ input:focus, select:focus, button:focus-visible, a:focus-visible {
 }
 .search-wrap input { border: 0; padding: 0; flex: 1; background: transparent; }
 .search-wrap input:focus { outline: none; }
+.chip-row { display: grid; gap: .35rem; }
+.chip-row-label { font-size: .74rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-45); }
+.chip-row[hidden] { display: none; }
+.vet-note { font-size: .78rem; color: var(--ink-45); font-weight: 700; }
 .chips { display: flex; gap: .45rem; flex-wrap: wrap; }
 .chip {
   font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer;
@@ -274,7 +278,7 @@ input:focus, select:focus, button:focus-visible, a:focus-visible {
 }
 .vet-card h3 { font-size: 1.05rem; margin: 0; }
 .vet-top { display: flex; align-items: start; justify-content: space-between; gap: .6rem; }
-.badge-open { background: var(--teal); color: var(--ink); font-size: .7rem; font-weight: 800; padding: .2rem .55rem; border-radius: 999px; white-space: nowrap; }
+.badge-open { background: var(--teal); color: #fff; font-size: .7rem; font-weight: 800; padding: .2rem .55rem; border-radius: 999px; white-space: nowrap; }
 .vet-area { font-size: .8rem; font-weight: 800; color: var(--sage); text-transform: uppercase; letter-spacing: .08em; }
 .vet-addr { font-size: .87rem; color: var(--ink-70); margin: 0; }
 .vet-tags { display: flex; gap: .3rem; flex-wrap: wrap; }
