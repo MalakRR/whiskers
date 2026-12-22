@@ -590,6 +590,21 @@ function initAdopt() {
   });
 }
 
+function initCommunity() {
+  $("#lost-board").innerHTML = LOST.map((p) => `
+    <li>
+      <strong>${esc(p.title)}</strong>
+      <span class="meta">${esc(p.area)} · ${esc(p.when)}</span>
+      <p>${esc(p.body)}</p>
+    </li>`).join("");
+
+  $("#feed-list").innerHTML = FEED.map((p) => `
+    <li>
+      <strong>${esc(p.who)} <span class="meta">${esc(p.when)}</span></strong>
+      <p>${esc(p.body)}</p>
+    </li>`).join("");
+}
+
 /* ============================================================
    Boot
    ============================================================ */
