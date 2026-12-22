@@ -237,10 +237,11 @@
     </header>
 
     <div class="vet-controls">
-      <div class="search-wrap">
+      <div class="search-wrap search-lg">
         <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
-        <input type="search" id="vet-search" placeholder="Search by name, area or service" aria-label="Search clinics">
+        <input type="search" id="vet-search" placeholder="Search a clinic, a doctor's name, an area or a service" aria-label="Search clinics by name, doctor, area or service">
       </div>
+      <p class="search-hint">Try a doctor's name such as Aboul Azayem, an area such as Maadi, or a service such as surgery.</p>
       <div class="chips" id="vet-chips" role="tablist" aria-label="Clinic filters" hidden></div>
       <div class="chip-row">
         <span class="chip-row-label">City</span>
@@ -273,6 +274,11 @@
       <p class="lede">Food, litter and supplies from Egyptian pet shops that actually sell them. Buy opens the product on the shop's own site, so the order, the payment and the delivery are theirs, not ours.</p>
     </header>
 
+    <div class="search-wrap search-lg">
+      <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+      <input type="search" id="shop-search" placeholder="Search a product across shops, e.g. Bravecto 10-20 or Friskies salmon" aria-label="Search products across shops">
+    </div>
+    <div id="compare-results" hidden></div>
     <p class="result-count" id="shop-checked">Prices and stock come from each shop and were checked on 22 December 2026. They change, so the price on the shop's page is the one that counts.</p>
     <div class="chips" id="shop-chips" role="tablist" aria-label="Filter shops by area"></div>
     <div class="product-grid" id="product-grid"></div>
