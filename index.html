@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whiskers — pet care, all in one place</title>
+<meta name="description" content="Whiskers brings live vet chat, an AI medical helper, a vet locator, a trusted shop, first-aid guidance and an adoption corner into one place.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-paw" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><ellipse cx="8.4" cy="6.6" rx="2.1" ry="2.7" transform="rotate(-18 8.4 6.6)"/><ellipse cx="15.6" cy="6.6" rx="2.1" ry="2.7" transform="rotate(18 15.6 6.6)"/><ellipse cx="4.6" cy="11.4" rx="1.9" ry="2.4" transform="rotate(-32 4.6 11.4)"/><ellipse cx="19.4" cy="11.4" rx="1.9" ry="2.4" transform="rotate(32 19.4 11.4)"/><path d="M12 11.2c3.3 0 5.6 2.4 5.6 5 0 2.4-1.9 3.8-5.6 3.8s-5.6-1.4-5.6-3.8c0-2.6 2.3-5 5.6-5Z"/></g></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.8 12 4l8 6.8V20H4z"/><path d="M9.5 20v-5.5h5V20"/></symbol>
+  <symbol id="i-health" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.7-7 9-7 9z"/><path d="M7.6 12h2.2l1.2-2 1.8 3.6 1.2-1.6h2.4"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 8h12l-1.2 12H7.2z"/><path d="M9 8V6.2a3 3 0 0 1 6 0V8"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5h16v11H9.5L4 20.5z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3.5 5h2.2l2.1 9.5h9.4L19.5 7H7"/><circle cx="9.5" cy="18.5" r="1.4"/><circle cx="17" cy="18.5" r="1.4"/></symbol>
+  <symbol id="i-sat" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M6.5 6.5a7.8 7.8 0 0 0 0 11M17.5 6.5a7.8 7.8 0 0 1 0 11M3.5 3.5a12 12 0 0 0 0 17M20.5 3.5a12 12 0 0 1 0 17"/></symbol>
+  <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3.5 11h17c0 4.7-3.8 8.5-8.5 8.5S3.5 15.7 3.5 11z"/><path d="M8 8.2c0-1.4 1.8-2.5 4-2.5s4 1.1 4 2.5"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.5 3.5H20V11l-8.5 8.5L4 12z"/><circle cx="16.3" cy="7.2" r="1.4"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3.5v3M14 3.5v3M10 17.5v3M14 17.5v3M3.5 10h3M3.5 14h3M17.5 10h3M17.5 14h3"/></symbol>
+  <symbol id="i-cat" viewBox="0 0 24 24"><path d="M5 9.5 4 4l4.2 2.6a9 9 0 0 1 7.6 0L20 4l-1 5.5a7.6 7.6 0 0 1-14 0z"/><circle cx="9.3" cy="11.6" r=".9" fill="currentColor" stroke="none"/><circle cx="14.7" cy="11.6" r=".9" fill="currentColor" stroke="none"/><path d="M10.5 15.2h3"/></symbol>
+  <symbol id="i-dog" viewBox="0 0 24 24"><path d="M6 10c0-3.3 2.7-6 6-6s6 2.7 6 6c0 4-2.7 8-6 8s-6-4-6-8z"/><path d="M6 8.5C3.8 8 3 9.8 3.4 12c.4 2.2 2 3.4 3.6 3.2M18 8.5c2.2-.5 3 1.3 2.6 3.5-.4 2.2-2 3.4-3.6 3.2"/><circle cx="9.8" cy="10.4" r="1" fill="currentColor" stroke="none"/><circle cx="14.2" cy="10.4" r="1" fill="currentColor" stroke="none"/><path d="M10.6 14h2.8"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.2s-7.3-4.4-7.3-9.3a4.2 4.2 0 0 1 7.3-2.7 4.2 4.2 0 0 1 7.3 2.7c0 4.9-7.3 9.3-7.3 9.3z"/></symbol>
+  <symbol id="i-heart-fill" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 20.2s-7.3-4.4-7.3-9.3a4.2 4.2 0 0 1 7.3-2.7 4.2 4.2 0 0 1 7.3 2.7c0 4.9-7.3 9.3-7.3 9.3z"/></symbol>
+  <symbol id="i-vet" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c.6-3.7 3.6-5.8 7.2-5.8s6.6 2.1 7.2 5.8"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+</svg>
+
+<header class="topbar">
+  <a class="brand" href="#/home">
+    <img class="brand-mark" src="assets/logo.svg" alt="">
+    <span class="brand-name">Whiskers</span>
+  </a>
+
+  <nav class="tabs" aria-label="Main">
+    <a class="tab" data-tab="home" href="#/home">Home</a>
+    <a class="tab" data-tab="health" href="#/health">Health &amp; Care</a>
+    <a class="tab" data-tab="vets" href="#/vets">Vet Locator</a>
+    <a class="tab" data-tab="shop" href="#/shop">Shop</a>
+    <a class="tab" data-tab="safety" href="#/safety">Safety</a>
+    <a class="tab" data-tab="community" href="#/community">Community</a>
+  </nav>
+
+  <button class="cart-btn" id="cart-btn" type="button" aria-label="Open cart">
+    <svg class="icon" aria-hidden="true"><use href="#i-cart"/></svg><span class="cart-count" id="cart-count">0</span>
+  </button>
+</header>
+
+<main id="app">
+
+  <!-- ===================== HOME ===================== -->
+  <section class="view" id="view-home" data-view="home">
+    <div class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Welcome to the pawty</p>
+        <h1 id="greeting">Everything your pet needs, in one place.</h1>
+        <p class="lede">Live chat with pet-care specialists, an AI medical helper, a vet near you, a trusted shop, first-aid guidance and pets looking for a home.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#/vets">Find a vet now</a>
+          <a class="btn btn-ghost" href="#/health">Talk to a specialist</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="paw-blob"><svg class="icon icon-fill hero-paw"><use href="#i-paw"/></svg></div>
+      </div>
+    </div>
+
+    <div class="pet-setup card" id="pet-setup">
+      <div>
+        <h2>Tell us about your pet</h2>
+        <p class="muted">We use it for reminders and for your booking form. It stays on this device.</p>
+      </div>
+      <form class="pet-form" id="pet-form">
+        <label>Pet name <input type="text" id="pet-name" placeholder="Fluffy" required maxlength="24"></label>
+        <label>Kind
+          <select id="pet-kind">
+            <option value="cat">Cat</option>
+            <option value="dog">Dog</option>
+            <option value="other">Other</option>
+          </select>
+        </label>
+        <label>Breed <input type="text" id="pet-breed" placeholder="Persian" maxlength="30"></label>
+        <label>Age (years) <input type="number" id="pet-age" min="0" max="30" step="1" placeholder="3"></label>
+        <button class="btn btn-primary" type="submit">Save my pet</button>
+      </form>
+    </div>
+
+    <div class="pet-card card is-hidden" id="pet-card">
+      <div class="pet-avatar" id="pet-avatar">🐱</div>
+      <div class="pet-card-text">
+        <h2 id="pet-title">Fluffy</h2>
+        <p class="muted" id="pet-sub">Cat · Persian · 3 years</p>
+      </div>
+      <button class="btn btn-ghost btn-small" type="button" id="pet-edit">Edit</button>
+    </div>
+
+    <h2 class="section-title">Quick actions</h2>
+    <div class="quick-grid">
+      <a class="quick quick-alert" href="#/safety">
+        <span class="quick-icon" aria-hidden="true"><svg class="icon"><use href="#i-alert"/></svg></span>
+        <strong>Emergency first aid</strong>
+        <span>CPR, choking, toxic foods</span>
+      </a>
+      <a class="quick" href="#/vets">
+        <span class="quick-icon" aria-hidden="true"><svg class="icon"><use href="#i-pin"/></svg></span>
+        <strong>Find a vet now</strong>
+        <span>24/7 and by area</span>
+      </a>
+      <a class="quick" href="#/health">
+        <span class="quick-icon" aria-hidden="true"><svg class="icon"><use href="#i-chat"/></svg></span>
+        <strong>Ask a specialist</strong>
+        <span>Live chat and AI helper</span>
+      </a>
+      <a class="quick" href="#/shop">
+        <span class="quick-icon" aria-hidden="true"><svg class="icon"><use href="#i-bag"/></svg></span>
+        <strong>Shop essentials</strong>
+        <span>Food, style and tech</span>
+      </a>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="card-head">
+          <h2>Today's reminders</h2>
+          <span class="pill pill-soft" id="reminder-count">0 left</span>
+        </div>
+        <ul class="reminders" id="reminders"></ul>
+        <form class="inline-form" id="reminder-form">
+          <input type="text" id="reminder-input" placeholder="Add a reminder" maxlength="60" aria-label="Add a reminder">
+          <button class="btn btn-primary btn-small" type="submit">Add</button>
+        </form>
+      </div>
+
+      <div class="card tip-card">
+        <div class="card-head"><h2>Tip of the day</h2><span class="pill" id="tip-tag">Daily</span></div>
+        <p id="tip-text">Loading…</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== HEALTH ===================== -->
+  <section class="view" id="view-health" data-view="health">
+    <header class="view-head">
+      <p class="eyebrow">Health &amp; Care</p>
+      <h1>Help, the moment you need it.</h1>
+      <p class="lede">Chat with a specialist, ask the AI helper about symptoms, book a visit, and keep your pet's records in one place.</p>
+    </header>
+
+    <div class="segmented" role="tablist" aria-label="Health tools">
+      <button class="seg is-active" data-panel="chat" type="button" role="tab" aria-selected="true">Live chat</button>
+      <button class="seg" data-panel="ai" type="button" role="tab" aria-selected="false">AI medical helper</button>
+      <button class="seg" data-panel="booking" type="button" role="tab" aria-selected="false">Book a visit</button>
+      <button class="seg" data-panel="records" type="button" role="tab" aria-selected="false">Records</button>
+    </div>
+
+    <div class="panel is-active" data-panel="chat">
+      <div class="card chat-card">
+        <div class="chat-head">
+          <div class="avatar-dot"><svg class="icon"><use href="#i-vet"/></svg></div>
+          <div>
+            <strong>Dr. Nour</strong>
+            <span class="muted">Veterinary specialist · replies in a minute</span>
+          </div>
+          <span class="pill pill-live">Demo</span>
+        </div>
+        <div class="chat-log" id="chat-log" aria-live="polite"></div>
+        <div class="chat-quick" id="chat-quick"></div>
+        <form class="chat-form" id="chat-form">
+          <input type="text" id="chat-input" placeholder="Type your question…" aria-label="Message" autocomplete="off">
+          <button class="btn btn-primary" type="submit">Send</button>
+        </form>
+        <p class="fineprint">This is a demo conversation. In the live app a specialist on shift answers here, with your pet's record in front of them.</p>
+      </div>
+    </div>
+
+    <div class="panel" data-panel="ai">
+      <div class="card">
+        <div class="card-head">
+          <h2>AI medical helper</h2>
+          <span class="pill pill-soft">Guidance only</span>
+        </div>
+        <p class="muted">Describe what you are seeing. The helper gives first steps and tells you when to go to a vet. It never diagnoses.</p>
+        <div class="chat-log chat-log-ai" id="ai-log" aria-live="polite"></div>
+        <form class="chat-form" id="ai-form">
+          <input type="text" id="ai-input" placeholder="e.g. my cat has not eaten since yesterday" aria-label="Describe the symptom" autocomplete="off">
+          <button class="btn btn-primary" type="submit">Ask</button>
+        </form>
+        <div class="callout" id="ai-emergency">
+          <strong>If it is an emergency, do not wait.</strong>
+          <span>Call the nearest open clinic from the <a href="#/vets">Vet Locator</a>.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" data-panel="booking">
+      <div class="card">
+        <div class="card-head"><h2>Book a visit</h2><span class="pill pill-soft">Demo</span></div>
+        <form id="booking-form" class="booking-form">
+          <label>Clinic
+            <select id="booking-clinic" required></select>
+          </label>
+          <label>Pet name <input type="text" id="booking-pet" placeholder="Fluffy" required maxlength="24"></label>
+          <label>Date <input type="date" id="booking-date" required></label>
+          <label>Time
+            <select id="booking-time" required>
+              <option value="">Pick a time</option>
+              <option>10:00</option><option>11:30</option><option>13:00</option>
+              <option>16:00</option><option>18:30</option><option>20:00</option>
+            </select>
+          </label>
+          <label class="full">Reason <input type="text" id="booking-reason" placeholder="Grooming, vaccine, check-up…" maxlength="80"></label>
+          <button class="btn btn-primary full" type="submit">Request booking</button>
+        </form>
+        <div id="booking-result" class="booking-result" aria-live="polite"></div>
+        <p class="fineprint">Demo only: nothing is sent to the clinic and no appointment is held. In the live app the clinic confirms the slot.</p>
+      </div>
+    </div>
+
+    <div class="panel" data-panel="records">
+      <div class="card">
+        <div class="card-head"><h2>Medical record</h2><span class="pill pill-soft" id="records-pet">Your pet</span></div>
+        <ul class="record-list" id="record-list"></ul>
+        <form class="inline-form" id="record-form">
+          <input type="text" id="record-input" placeholder="Add a record (e.g. rabies vaccine, 12 Mar)" maxlength="70" aria-label="Add a record">
+          <button class="btn btn-primary btn-small" type="submit">Add</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== VETS ===================== -->
+  <section class="view" id="view-vets" data-view="vets">
+    <header class="view-head">
+      <p class="eyebrow">Vet Locator</p>
+      <h1>Find the right clinic, fast.</h1>
+      <p class="lede">Real clinics in Cairo, grouped the way you would look for them: everything, open around the clock, your area, or the care you need.</p>
+    </header>
+
+    <div class="vet-controls">
+      <div class="search-wrap">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input type="search" id="vet-search" placeholder="Search by name, area or service" aria-label="Search clinics">
+      </div>
+      <div class="chips" id="vet-chips" role="tablist" aria-label="Clinic filters"></div>
+    </div>
+
+    <p class="result-count" id="vet-count" aria-live="polite"></p>
+    <div class="vet-grid" id="vet-grid"></div>
+    <p class="fineprint">Details were collected on 18 December 2026 from each clinic's own website or its Google listing, and each card links to its source. Hours and phone numbers change, so call before you travel, and in an emergency call the clinic while you are on the way.</p>
+  </section>
+
+  <!-- ===================== SHOP ===================== -->
+  <section class="view" id="view-shop" data-view="shop">
+    <header class="view-head">
+      <p class="eyebrow">The Market</p>
+      <h1>Everything they need, chosen with care.</h1>
+      <p class="lede">Essentials, style and tech from brands we trust. The smart collar is coming with the GPS tracking release.</p>
+    </header>
+
+    <div class="chips" id="shop-chips" role="tablist" aria-label="Product categories"></div>
+    <div class="product-grid" id="product-grid"></div>
+
+    <div class="card cart-card" id="cart-card">
+      <div class="card-head"><h2>Your basket</h2><span class="pill pill-soft" id="cart-total">0 EGP</span></div>
+      <ul class="cart-list" id="cart-list"></ul>
+      <p class="fineprint">Sample catalogue for the demo. Prices are illustrative and no order is placed.</p>
+    </div>
+  </section>
+
+  <!-- ===================== SAFETY ===================== -->
+  <section class="view" id="view-safety" data-view="safety">
+    <header class="view-head">
+      <p class="eyebrow">Safety &amp; GPS</p>
+      <h1>For the moments that cannot wait.</h1>
+      <p class="lede">First aid you can follow while you call the vet, and the smart collar that will keep track of where they are.</p>
+    </header>
+
+    <div class="card gps-card">
+      <div class="gps-art" aria-hidden="true"><svg class="icon"><use href="#i-sat"/></svg></div>
+      <div>
+        <span class="pill pill-soft">Coming soon</span>
+        <h2>Whiskers Smart Collar</h2>
+        <p class="muted">Live location, safe zones that alert you when your pet leaves them, and a battery that lasts the week. Joining the waitlist costs nothing and holds no order.</p>
+        <form class="inline-form" id="waitlist-form">
+          <input type="email" id="waitlist-email" placeholder="you@example.com" aria-label="Email for the waitlist" required>
+          <button class="btn btn-primary btn-small" type="submit">Join waitlist</button>
+        </form>
+        <p class="fineprint" id="waitlist-note"></p>
+      </div>
+    </div>
+
+    <h2 class="section-title">First aid, step by step</h2>
+    <div class="accordion" id="first-aid"></div>
+    <div class="callout callout-alert">
+      <strong>This is general guidance, not a diagnosis.</strong>
+      <span>Call a vet before you try anything you are unsure about, and never give human medicine to a pet.</span>
+    </div>
+  </section>
+
+  <!-- ===================== COMMUNITY ===================== -->
+  <section class="view" id="view-community" data-view="community">
+    <header class="view-head">
+      <p class="eyebrow">Community &amp; More</p>
+      <h1>Pets, people and second chances.</h1>
+      <p class="lede">Meet pets looking for a home, help a neighbour find a lost one, and see what other owners are sharing.</p>
+    </header>
+
+    <div class="segmented" role="tablist" aria-label="Community sections">
+      <button class="seg is-active" data-panel="adopt" type="button" role="tab" aria-selected="true">Adoption corner</button>
+      <button class="seg" data-panel="lost" type="button" role="tab" aria-selected="false">Lost &amp; found</button>
+      <button class="seg" data-panel="feed" type="button" role="tab" aria-selected="false">Community feed</button>
+    </div>
+
+    <div class="panel is-active" data-panel="adopt">
+      <div class="adopt-grid" id="adopt-grid"></div>
+      <p class="fineprint">Sample listings for the demo. Shelters post real animals here in the live app, and every adoption goes through the shelter.</p>
+    </div>
+
+    <div class="panel" data-panel="lost">
+      <div class="card">
+        <div class="card-head"><h2>Lost &amp; found board</h2><span class="pill pill-soft">Sample posts</span></div>
+        <ul class="board" id="lost-board"></ul>
+      </div>
+    </div>
+
+    <div class="panel" data-panel="feed">
+      <div class="card">
+        <div class="card-head"><h2>What owners are sharing</h2><span class="pill pill-soft">Sample posts</span></div>
+        <ul class="feed" id="feed-list"></ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<nav class="bottomnav" aria-label="Sections">
+  <a data-tab="home" href="#/home"><svg class="icon"><use href="#i-home"/></svg>Home</a>
+  <a data-tab="health" href="#/health"><svg class="icon"><use href="#i-health"/></svg>Health</a>
+  <a data-tab="vets" href="#/vets"><svg class="icon"><use href="#i-pin"/></svg>Vets</a>
+  <a data-tab="shop" href="#/shop"><svg class="icon"><use href="#i-bag"/></svg>Shop</a>
+  <a data-tab="safety" href="#/safety"><svg class="icon"><use href="#i-alert"/></svg>Safety</a>
+  <a data-tab="community" href="#/community"><svg class="icon"><use href="#i-paw"/></svg>Community</a>
+</nav>
+
+<footer class="site-foot">
+  <div class="brand-foot">
+    <img src="assets/logo.svg" alt="" class="brand-mark">
+    <span>Whiskers</span>
+  </div>
+  <p>Pet care, all in one place. A university marketing project, 2026. Sample pets, products and posts; the clinics are real and each card links to its source.</p>
+</footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
