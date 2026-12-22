@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Whiskers">
+  <rect width="64" height="64" rx="18" fill="#0A3323"/>
+  <g fill="#F7F4D5">
+    <ellipse cx="24" cy="22" rx="5.2" ry="6.6" transform="rotate(-18 24 22)"/>
+    <ellipse cx="40" cy="22" rx="5.2" ry="6.6" transform="rotate(18 40 22)"/>
+    <ellipse cx="15.5" cy="33" rx="4.6" ry="5.8" transform="rotate(-32 15.5 33)"/>
+    <ellipse cx="48.5" cy="33" rx="4.6" ry="5.8" transform="rotate(32 48.5 33)"/>
+    <path d="M32 32c7.6 0 13 5.4 13 11.4 0 5.4-4.4 8.6-13 8.6s-13-3.2-13-8.6C19 37.4 24.4 32 32 32Z"/>
+  </g>
+  <circle cx="32" cy="46" r="3.2" fill="#D3968C"/>
+</svg>
