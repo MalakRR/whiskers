@@ -59,6 +59,8 @@ img { max-width: 100%; }
 }
 .brand { display: flex; align-items: center; gap: .55rem; text-decoration: none; color: var(--ink); }
 .brand-mark { width: 34px; height: 34px; }
+.brand-logo { height: 38px; width: auto; display: block; }
+.brand-logo-foot { height: 62px; width: auto; display: block; }
 .brand-name { font-weight: 800; font-size: 1.15rem; letter-spacing: -.02em; }
 
 .tabs { display: flex; gap: .2rem; margin-left: auto; }
