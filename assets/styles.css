@@ -249,6 +249,24 @@ input:focus, select:focus, button:focus-visible, a:focus-visible {
 
 /* ---------- vet locator ---------- */
 .vet-controls { display: grid; gap: .8rem; margin-bottom: 1rem; }
+.search-wrap.search-lg { max-width: 720px; padding: .7rem 1.1rem; }
+.search-wrap.search-lg input { font-size: 1rem; }
+.search-hint { font-size: .82rem; color: var(--ink-45); margin: -.2rem 0 0; }
+#compare-results { display: grid; gap: .8rem; margin: 0 0 1.2rem; }
+.compare-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem; }
+.compare-card h3 { margin: 0 0 .2em; font-size: 1rem; }
+.compare-list { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; gap: .35rem; }
+.compare-row {
+  display: grid; grid-template-columns: minmax(140px, 1.2fr) minmax(120px, .8fr) minmax(160px, 1.4fr) auto;
+  gap: .6rem; align-items: center; padding: .45rem .2rem; border-top: 1px solid var(--line); font-size: .88rem;
+}
+.compare-row.is-out { opacity: .5; }
+.compare-shop { font-weight: 800; display: flex; flex-direction: column; }
+.compare-area { font-weight: 600; font-size: .75rem; color: var(--ink-45); }
+.compare-price { font-weight: 800; color: var(--sage); }
+.compare-out { display: block; font-size: .72rem; color: var(--ink-45); font-weight: 700; }
+.compare-delivery { color: var(--ink-70); font-size: .8rem; }
+.compare-src { grid-column: 1 / -1; font-size: .7rem; color: var(--ink-45); }
 .search-wrap {
   display: flex; align-items: center; gap: .6rem; background: #fff;
   border: 1px solid var(--line); border-radius: 999px; padding: .55rem 1rem; max-width: 520px;
