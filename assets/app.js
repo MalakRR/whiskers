@@ -427,64 +427,82 @@ function initVets() {
 /* ============================================================
    SHOP
    ============================================================ */
-let shopCat = "All";
+const shopState = { group: "All" };
 
-function cartTotal(cart) {
-  return cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+const SHOP_KIND_LABEL = {
+  shop: "Online shop",
+  storefront: "In store only, no online ordering",
+  social: "Social media only, no website",
+  branch: "Branch, same catalogue as the shop above",
+  noproducts: "Online shop, product pages not individually verified"
+};
+
+function shopGroup(s) {
+  if (s.city === "Egypt") return "Nationwide";
+  if (s.city === "Cairo") return s.area;
+  return s.city;
 }
 
-function renderCart() {
-  const cart = store.get("cart", []);
-  const count = cart.reduce((n, i) => n + i.qty, 0);
-  $("#cart-count").textContent = count;
-  $("#cart-total").textContent = cartTotal(cart).toLocaleString("en-GB") + " EGP";
-  $("#cart-list").innerHTML = cart.length
-    ? cart.map((i) => `<li><span>${esc(i.name)} × ${i.qty}</span><span>${(i.price * i.qty).toLocaleString("en-GB")} EGP</span></li>`).join("")
-    : '<li class="cart-empty">Nothing here yet.</li>';
+function shopGroups() {
+  const order = ["Maadi", "Nasr City", "New Cairo", "El Shorouk", "Alexandria", "Giza", "Hurghada", "Nationwide"];
+  const present = [...new Set(STORES.map(shopGroup))];
+  return order.filter((g) => present.includes(g));
 }
 
-function renderProducts() {
-  const cats = ["All", "Essentials", "Style", "Tech"];
-  $("#shop-chips").innerHTML = cats.map((c) =>
-    `<button class="chip ${shopCat === c ? "is-active" : ""}" data-cat="${c}" type="button">${c}</button>`).join("");
-  const list = PRODUCTS.filter((p) => shopCat === "All" || p.cat === shopCat);
-  const art = { Essentials: "i-bowl", Style: "i-tag", Tech: "i-chip" };
-  $("#product-grid").innerHTML = list.map((p) => `
+function shopProducts() {
+  const out = [];
+  STORES.forEach((s) => s.products.forEach((p) => out.push({ store: s, product: p })));
+  return out;
+}
+
+function renderShop() {
+  if (typeof STORES === "undefined") return;
+  const all = shopProducts();
+  const groups = shopGroups().filter((g) => all.some((x) => shopGroup(x.store) === g));
+  $("#shop-chips").innerHTML = [{ id: "All", label: "All shops" }]
+    .concat(groups.map((g) => ({ id: g, label: g })))
+    .map((g) => {
+      const n = g.id === "All" ? all.length : all.filter((x) => shopGroup(x.store) === g.id).length;
+      return `<button class="chip ${shopState.group === g.id ? "is-active" : ""}" data-group="${esc(g.id)}" type="button">${esc(g.label)}<span class="chip-n">${n}</span></button>`;
+    }).join("");
+
+  const list = all.filter((x) => shopState.group === "All" || shopGroup(x.store) === shopState.group);
+  $("#product-grid").innerHTML = list.map(({ store, product }) => `
     <article class="product">
-      <div class="product-art" aria-hidden="true">${icon(art[p.cat] || "i-bag")}</div>
-      <span class="brandline">${esc(p.brand)} · ${esc(p.cat)}</span>
-      <h3>${esc(p.name)}</h3>
-      <span class="price">${p.price.toLocaleString("en-GB")} EGP</span>
-      <button class="btn btn-primary btn-small" type="button" data-add="${p.id}">Add to basket</button>
+      <div class="product-art" aria-hidden="true">${icon("i-bag")}</div>
+      <span class="brandline">${store.site ? `<a href="${esc(store.site)}" target="_blank" rel="noopener">${esc(store.name)}</a>` : esc(store.name)}</span>
+      <h3>${esc(product.name)}</h3>
+      <span class="price">${esc(product.price)} EGP</span>
+      <a class="btn btn-primary btn-small" href="${esc(product.url)}" target="_blank" rel="noopener">Buy at ${esc(store.name)}</a>
+    </article>`).join("");
+
+  const stores = STORES.filter((s) => shopState.group === "All" || shopGroup(s) === shopState.group);
+  const storeGrid = $("#store-grid");
+  if (!storeGrid) return;
+  storeGrid.innerHTML = stores.map((s) => `
+    <article class="vet-card">
+      <div class="vet-top">
+        <div>
+          <div class="vet-area">${esc(shopGroup(s))}</div>
+          <h3>${s.site ? `<a href="${esc(s.site)}" target="_blank" rel="noopener">${esc(s.name)}</a>` : esc(s.name)}</h3>
+        </div>
+      </div>
+      <p class="vet-addr">${esc(s.address)}</p>
+      <p class="vet-addr"><strong>${esc(s.order)}</strong></p>
+      <p class="vet-addr">${esc(s.delivery || "Delivery not stated")}</p>
+      <span class="vet-src">${esc(SHOP_KIND_LABEL[s.kind] || "")}</span>
     </article>`).join("");
 }
 
 function initShop() {
-  renderProducts();
-  renderCart();
-  $("#shop-chips").addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-cat]");
+  renderShop();
+  const chips = $("#shop-chips");
+  if (!chips) return;
+  chips.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-group]");
     if (!btn) return;
-    shopCat = btn.dataset.cat;
-    renderProducts();
-  });
-  $("#product-grid").addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-add]");
-    if (!btn) return;
-    const product = PRODUCTS.find((p) => p.id === btn.dataset.add);
-    if (!product) return;
-    const cart = store.get("cart", []);
-    const line = cart.find((i) => i.id === product.id);
-    if (line) line.qty += 1;
-    else cart.push({ id: product.id, name: product.name, price: product.price, qty: 1 });
-    store.set("cart", cart);
-    renderCart();
-    btn.textContent = "Added ✓";
-    setTimeout(() => { btn.textContent = "Add to basket"; }, 900);
-  });
-  $("#cart-btn").addEventListener("click", () => {
-    location.hash = "#/shop";
-    setTimeout(() => $("#cart-card").scrollIntoView({ behavior: "smooth", block: "center" }), 120);
+    shopState.group = btn.dataset.group;
+    renderShop();
   });
 }
 
