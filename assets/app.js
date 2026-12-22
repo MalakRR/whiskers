@@ -531,70 +531,62 @@ function initSafety() {
 /* ============================================================
    COMMUNITY
    ============================================================ */
+const adoptState = { species: "All", city: "All" };
+
+function petSort(a, b) {
+  const ap = a.photo ? 0 : 1, bp = b.photo ? 0 : 1;
+  if (ap !== bp) return ap - bp;
+  return a.name.localeCompare(b.name);
+}
+
 function renderAdopt() {
-  const favs = store.get("favs", []);
-  $("#adopt-grid").innerHTML = ADOPT.map((p) => `
+  const grid = $("#adopt-grid");
+  if (!grid || typeof PETS === "undefined") return;
+  const chips = $("#adopt-chips");
+  const species = ["All", "Dogs", "Cats"];
+  const cities = ["All"].concat([...new Set(PETS.map((p) => p.city))].sort());
+  if (chips) {
+    chips.innerHTML =
+      species.map((s) => `<button class="chip ${adoptState.species === s ? "is-active" : ""}" data-species="${s}" type="button">${s}</button>`).join("") +
+      cities.map((c) => `<button class="chip ${adoptState.city === c ? "is-active" : ""}" data-city="${c}" type="button">${c === "All" ? "Every city" : c}</button>`).join("");
+  }
+  const list = PETS.filter((p) => {
+    if (adoptState.species === "Dogs" && p.species !== "dog") return false;
+    if (adoptState.species === "Cats" && p.species !== "cat") return false;
+    if (adoptState.city !== "All" && p.city !== adoptState.city) return false;
+    return true;
+  }).sort(petSort);
+
+  grid.innerHTML = list.map((p) => {
+    const facts = [p.species === "dog" ? "Dog" : "Cat", p.breed, p.sex, p.age, p.size].filter(Boolean).join(" · ");
+    const photo = p.photo
+      ? `<img class="pet-photo" src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy">`
+      : `<div class="pet-photo pet-photo-missing">Photo not loading from the shelter's page</div>`;
+    return `
     <article class="adopt-card">
-      <div class="adopt-art" aria-hidden="true">${icon(p.kind === "Dog" ? "i-dog" : "i-cat")}</div>
-      <h3>${esc(p.name)}, ${esc(p.age)}</h3>
-      <p class="muted">${esc(p.kind)} · ${esc(p.shelter)} · ${esc(p.area)}</p>
-      <p class="muted">${esc(p.note)}</p>
+      ${photo}
+      <h3>${esc(p.name)}</h3>
+      <p class="muted">${esc(facts)}</p>
+      <p class="muted">${esc(p.description)}</p>
+      <p class="vet-addr"><strong>${esc(p.shelter)}</strong> · ${esc(p.area)}</p>
       <div class="adopt-foot">
-        <button class="btn btn-ghost btn-small ask-btn" type="button">Ask about ${esc(p.name)}</button>
-        <button class="fav-btn ${favs.includes(p.id) ? "is-on" : ""}" type="button" data-fav="${p.id}" aria-label="Save ${esc(p.name)}">${icon(favs.includes(p.id) ? "i-heart-fill" : "i-heart")}</button>
+        <a class="btn btn-ghost btn-small" href="${esc(p.listing)}" target="_blank" rel="noopener">See ${esc(p.name)} on the shelter's site</a>
       </div>
-    </article>`).join("");
+      <span class="vet-src">Listed by the shelter · checked ${esc(PETS_CHECKED)}</span>
+    </article>`;
+  }).join("");
 }
 
-function initCommunity() {
+function initAdopt() {
   renderAdopt();
-  $("#adopt-grid").addEventListener("click", (e) => {
-    const ask = e.target.closest(".ask-btn");
-    if (ask) {
-      ask.textContent = "Request sent (demo)";
-      ask.disabled = true;
-      return;
-    }
-    const btn = e.target.closest("[data-fav]");
+  const chips = $("#adopt-chips");
+  if (!chips) return;
+  chips.addEventListener("click", (e) => {
+    const btn = e.target.closest("button");
     if (!btn) return;
-    const favs = store.get("favs", []);
-    const id = btn.dataset.fav;
-    const next = favs.includes(id) ? favs.filter((f) => f !== id) : favs.concat(id);
-    store.set("favs", next);
+    if (btn.dataset.species) adoptState.species = btn.dataset.species;
+    if (btn.dataset.city) adoptState.city = btn.dataset.city;
     renderAdopt();
-  });
-
-  $("#lost-board").innerHTML = LOST.map((p) => `
-    <li>
-      <strong>${esc(p.title)}</strong>
-      <span class="meta">${esc(p.area)} · ${esc(p.when)}</span>
-      <p>${esc(p.body)}</p>
-    </li>`).join("");
-
-  $("#feed-list").innerHTML = FEED.map((p) => `
-    <li>
-      <strong>${esc(p.who)} <span class="meta">${esc(p.when)}</span></strong>
-      <p>${esc(p.body)}</p>
-    </li>`).join("");
-}
-
-/* ============================================================
-   Segmented panels (Health, Community)
-   ============================================================ */
-function initSegmented() {
-  $$(".segmented").forEach((group) => {
-    const container = group.parentElement;
-    group.addEventListener("click", (e) => {
-      const btn = e.target.closest(".seg");
-      if (!btn) return;
-      $$(".seg", group).forEach((b) => {
-        b.classList.toggle("is-active", b === btn);
-        b.setAttribute("aria-selected", b === btn ? "true" : "false");
-      });
-      $$(":scope > .panel", container).forEach((p) => {
-        p.classList.toggle("is-active", p.dataset.panel === btn.dataset.panel);
-      });
-    });
   });
 }
 
@@ -614,5 +606,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initShop();
   initSafety();
   initCommunity();
+  initAdopt();
   initSegmented();
 });
