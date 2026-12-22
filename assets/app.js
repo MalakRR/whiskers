@@ -455,6 +455,43 @@ function shopProducts() {
   return out;
 }
 
+function priceSearch(query) {
+  const q = query.toLowerCase().trim();
+  if (!q || typeof PRICE_COMPARE === "undefined") return [];
+  const words = q.split(/\s+/).filter(Boolean);
+  const scored = PRICE_COMPARE.products.map((p) => {
+    const hay = (p.product + " " + (p.audience || "") + " " + p.offers.map((o) => o.listing_title + " " + (o.size || "")).join(" ")).toLowerCase();
+    const hits = words.filter((w) => hay.includes(w)).length;
+    return { p, hits };
+  }).filter((x) => x.hits === words.length);
+  scored.sort((a, b) => b.p.shops_carrying - a.p.shops_carrying);
+  return scored.slice(0, 3).map((x) => x.p);
+}
+
+function compareCard(p) {
+  const offers = p.offers.slice().sort((a, b) => {
+    if (a.in_stock !== b.in_stock) return a.in_stock ? -1 : 1;
+    return a.price_egp - b.price_egp;
+  });
+  const rows = offers.map((o) => {
+    const cls = o.in_stock ? "compare-row" : "compare-row is-out";
+    const stock = o.in_stock ? "" : '<span class="compare-out">Out of stock</span>';
+    const src = o.verified_from === "data" ? '<span class="compare-src">price from shop data</span>' : "";
+    return `<li class="${cls}">
+      <span class="compare-shop">${esc(o.shop)}<span class="compare-area">${esc(o.shop_area || "")}</span></span>
+      <span class="compare-price">${Number(o.price_egp).toLocaleString("en-GB", { minimumFractionDigits: 0, maximumFractionDigits: 2 })} EGP ${stock}</span>
+      <span class="compare-delivery">${esc((o.delivery || "").replace(/^Delivery:\s*/i, ""))}</span>
+      <span class="compare-buy">${o.in_stock ? `<a class="btn btn-primary btn-small" href="${esc(o.url)}" target="_blank" rel="noopener">Buy</a>` : ""}</span>
+      ${src}
+    </li>`;
+  }).join("");
+  return `<article class="compare-card">
+    <h3>${esc(p.product)}</h3>
+    <p class="muted">${esc(p.audience || "")} · carried by ${p.shops_carrying} shops · cheapest in stock first</p>
+    <ul class="compare-list">${rows}</ul>
+  </article>`;
+}
+
 function renderShop() {
   if (typeof STORES === "undefined") return;
   const all = shopProducts();
@@ -466,6 +503,15 @@ function renderShop() {
       return `<button class="chip ${shopState.group === g.id ? "is-active" : ""}" data-group="${esc(g.id)}" type="button">${esc(g.label)}<span class="chip-n">${n}</span></button>`;
     }).join("");
 
+  const q = ($("#shop-search") || {}).value || "";
+  const matches = priceSearch(q);
+  const compareBox = $("#compare-results");
+  if (compareBox) {
+    compareBox.innerHTML = matches.length
+      ? matches.map(compareCard).join("") + '<p class="fineprint">Prices read from each shop on ' + esc(PRICE_CHECKED) + '. A few were taken from the shop\'s product data rather than the rendered page and are marked. Delivery is the shop\'s own published terms.</p>'
+      : "";
+    compareBox.hidden = matches.length === 0;
+  }
   const list = all.filter((x) => shopState.group === "All" || shopGroup(x.store) === shopState.group);
   $("#product-grid").innerHTML = list.map(({ store, product }) => `
     <article class="product">
@@ -504,6 +550,8 @@ function initShop() {
     shopState.group = btn.dataset.group;
     renderShop();
   });
+  const search = $("#shop-search");
+  if (search) search.addEventListener("input", () => renderShop());
 }
 
 /* ============================================================
@@ -536,6 +584,8 @@ const adoptState = { species: "All", city: "All" };
 function petSort(a, b) {
   const ap = a.photo ? 0 : 1, bp = b.photo ? 0 : 1;
   if (ap !== bp) return ap - bp;
+  const an = /^[\p{L}]/u.test(a.name) ? 0 : 1, bn = /^[\p{L}]/u.test(b.name) ? 0 : 1;
+  if (an !== bn) return an - bn;
   return a.name.localeCompare(b.name);
 }
 
