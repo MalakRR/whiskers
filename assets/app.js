@@ -180,7 +180,7 @@ function replyLater(log, text) {
   }, 700);
 }
 
-const QUICK_QUESTIONS = ["My pet is not eating", "Vaccine schedule", "Book a grooming", "It is an emergency"];
+const QUICK_QUESTIONS = ["My cat is not eating", "Vaccine schedule", "Book a grooming", "It is an emergency"];
 
 function initChat() {
   const log = $("#chat-log");
@@ -296,80 +296,130 @@ function initRecords() {
 /* ============================================================
    VET LOCATOR
    ============================================================ */
-let vetFilter = "all";
-let vetQuery = "";
+const vetState = { city: "all", area: "all", care: "all", species: "allpets", query: "" };
 
-function vetMatches(c) {
-  if (vetFilter === "open24" && !c.open24) return false;
-  if (["Nasr City", "Maadi", "New Cairo", "Other areas"].includes(vetFilter) && c.area !== vetFilter) return false;
-  if (vetFilter === "surgery" && !c.surgery) return false;
-  if (vetFilter === "dental" && !c.dental) return false;
-  if (!vetQuery) return true;
-  const hay = [c.name, c.area, c.address, c.hours, c.tags.join(" ")].join(" ").toLowerCase();
-  return hay.includes(vetQuery);
+function vetMatches(c, s) {
+  s = s || vetState;
+  if (s.care === "open24" && !c.open24) return false;
+  if (s.care === "surgery" && !c.surgery) return false;
+  if (s.care === "dental" && !c.dental) return false;
+  if (s.city !== "all" && (c.city || "Cairo") !== s.city) return false;
+  if (s.area !== "all" && c.area !== s.area) return false;
+  const species = c.species || [];
+  if (s.species === "allpets") {
+    if (species.length && species.every((sp) => sp === "equine")) return false;
+  } else if (!species.includes(s.species)) return false;
+  if (!s.query) return true;
+  const hay = [c.name, c.city || "", c.area, c.address, c.hours, (c.tags || []).join(" "), c.speciesNote || ""].join(" ").toLowerCase();
+  return hay.includes(s.query);
+}
+
+function vetCount(group, value) {
+  const s = Object.assign({}, vetState, { [group]: value });
+  return CLINICS.filter((c) => vetMatches(c, s)).length;
+}
+
+function chipRow(group, items, current) {
+  return items.map((f) => {
+    const n = vetCount(group, f.id);
+    return `<button class="chip ${current === f.id ? "is-active" : ""}" data-group="${group}" data-value="${esc(f.id)}" type="button">${esc(f.label)}<span class="chip-n">${n}</span></button>`;
+  }).join("");
+}
+
+function vetCities() {
+  const seen = [...new Set(CLINICS.map((c) => c.city))];
+  seen.sort((a, b) => (a === "Cairo" ? -1 : b === "Cairo" ? 1 : a.localeCompare(b)));
+  return seen;
 }
 
 function mapsUrl(c) {
-  return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(c.name + ", " + c.address + ", Cairo");
+  return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(c.name + ", " + c.address + ", " + (c.city || "Cairo") + ", Egypt");
+}
+
+function hostOf(url) {
+  try { return new URL(url).hostname.replace(/^www\./, ""); } catch (e) { return url; }
 }
 
 function vetCard(c) {
-  const tags = c.tags.map((t) => {
+  const tags = (c.tags || []).map((t) => {
     const cls = t === "Surgery" || t === "Orthopedic surgery" ? "tag tag-surgery" : t === "Dental" ? "tag tag-dental" : "tag";
     return `<span class="${cls}">${esc(t)}</span>`;
   }).join("");
-  const phones = [c.phone, c.phone2].filter(Boolean);
-  const call = phones.map((p) => `<a class="btn btn-primary" href="tel:${esc(p)}">Call ${esc(p)}</a>`).join("");
+  const phones = c.phones || [c.phone, c.phone2].filter(Boolean);
+  const call = phones.length
+    ? `<a class="btn btn-primary" href="tel:${esc(phones[0])}">Call ${esc(phones[0])}</a>`
+    : '<span class="vet-note">Number not published</span>';
+  const also = phones.length > 1 ? `<span class="vet-note">Also ${phones.slice(1, 3).map(esc).join(" · ")}</span>` : "";
+  const dir = c.mobile
+    ? '<span class="vet-note">Mobile vet, no clinic address</span>'
+    : `<a class="btn btn-ghost" href="${mapsUrl(c)}" target="_blank" rel="noopener">Directions</a>`;
+  const city = c.city || "Cairo";
+  const where = c.area && c.area !== city ? `${city} · ${c.area}` : city;
+  const treats = (c.species || []).length
+    ? `<p class="vet-addr"><span class="muted">Treats:</span> ${c.species.map((sp) => SPECIES_LABEL[sp] || sp).join(", ")}</p>`
+    : "";
+  const srcLabel = c.sourceType || hostOf(c.source || c.site);
+  const srcHref = c.source || c.site;
   return `
     <article class="vet-card">
       <div class="vet-top">
         <div>
-          <div class="vet-area">${esc(c.area)}</div>
+          <div class="vet-area">${esc(where)}</div>
           <h3>${esc(c.name)}</h3>
         </div>
         ${c.open24 ? '<span class="badge-open">Open 24/7</span>' : ""}
       </div>
       <p class="vet-addr">${esc(c.address)}</p>
       <p class="vet-addr"><strong>${esc(c.hours)}</strong></p>
+      ${treats}
       <div class="vet-tags">${tags}</div>
       <div class="vet-actions">
         ${call}
-        <a class="btn btn-ghost" href="${mapsUrl(c)}" target="_blank" rel="noopener">Directions</a>
+        ${dir}
       </div>
-      <span class="vet-src">Source: <a href="${c.site}" target="_blank" rel="noopener">${esc(c.source)}</a></span>
+      ${also}
+      <span class="vet-src">Source: <a href="${esc(srcHref)}" target="_blank" rel="noopener">${esc(srcLabel)}</a></span>
     </article>`;
 }
 
 function renderVets() {
-  const chips = $("#vet-chips");
-  chips.innerHTML = VET_FILTERS.map((f) => {
-    const n = CLINICS.filter((c) => {
-      const saved = vetFilter, savedQ = vetQuery;
-      vetFilter = f.id; vetQuery = "";
-      const ok = vetMatches(c);
-      vetFilter = saved; vetQuery = savedQ;
-      return ok;
-    }).length;
-    return `<button class="chip ${vetFilter === f.id ? "is-active" : ""}" data-filter="${f.id}" type="button">${esc(f.label)}<span class="chip-n">${n}</span></button>`;
-  }).join("");
+  const legacy = $("#vet-chips");
+  if (legacy) legacy.remove();
+  $("#vet-city-chips").innerHTML = chipRow("city", [{ id: "all", label: "All Egypt" }].concat(vetCities().map((c) => ({ id: c, label: c }))), vetState.city);
 
-  const list = CLINICS.filter(vetMatches);
-  $("#vet-count").textContent = list.length === 1 ? "1 clinic" : list.length + " clinics";
+  const areaRow = $("#vet-area-row");
+  if (vetState.city === "all") {
+    areaRow.hidden = true;
+    $("#vet-area-chips").innerHTML = "";
+  } else {
+    areaRow.hidden = false;
+    const areas = [...new Set(CLINICS.filter((c) => c.city === vetState.city).map((c) => c.area))].sort();
+    $("#vet-area-chips").innerHTML = chipRow("area", [{ id: "all", label: "All areas" }].concat(areas.map((a) => ({ id: a, label: a }))), vetState.area);
+  }
+
+  $("#vet-care-chips").innerHTML = chipRow("care", VET_CARE, vetState.care);
+  $("#vet-species-chips").innerHTML = chipRow("species", VET_SPECIES, vetState.species);
+
+  const list = CLINICS.filter((c) => vetMatches(c));
+  $("#vet-count").textContent = (list.length === 1 ? "1 clinic" : list.length + " clinics") +
+    (vetState.species === "allpets" ? " · companion pets" : "");
   $("#vet-grid").innerHTML = list.length
     ? list.map(vetCard).join("")
-    : '<p class="empty-state">No clinic matches that. Try another area or clear the search.</p>';
+    : '<p class="empty-state">No clinic matches that combination. Try another species, area or care filter.</p>';
 }
 
 function initVets() {
   renderVets();
-  $("#vet-chips").addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-filter]");
+  $(".vet-controls").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-group]");
     if (!btn) return;
-    vetFilter = btn.dataset.filter;
+    const group = btn.dataset.group;
+    vetState[group] = btn.dataset.value;
+    if (group === "city") vetState.area = "all";
     renderVets();
   });
   $("#vet-search").addEventListener("input", (e) => {
-    vetQuery = e.target.value.trim().toLowerCase();
+    vetState.query = e.target.value.trim().toLowerCase();
     renderVets();
   });
 }
