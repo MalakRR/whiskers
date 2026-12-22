@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Whiskers — pet care, all in one place</title>
-<meta name="description" content="Whiskers brings live vet chat, an AI medical helper, a vet locator, a trusted shop, first-aid guidance and an adoption corner into one place, for every pet: cats and dogs, rabbits, birds, reptiles and fish.">
+<meta name="description" content="Whiskers brings live vet chat, an AI medical helper, a vet locator, a trusted shop, first-aid guidance and an adoption corner into one place.">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/styles.css">
 </head>
@@ -58,7 +58,7 @@
       <div class="hero-text">
         <p class="eyebrow">Welcome to the pawty</p>
         <h1 id="greeting">Everything your pet needs, in one place.</h1>
-        <p class="lede">Live chat with pet-care specialists, an AI medical helper, a vet near you, a trusted shop, first-aid guidance and pets looking for a home. Cats and dogs, rabbits, birds, reptiles and fish: every one of them belongs here.</p>
+        <p class="lede">Live chat with pet-care specialists, an AI medical helper, a vet near you, a trusted shop, first-aid guidance and pets looking for a home.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#/vets">Find a vet now</a>
           <a class="btn btn-ghost" href="#/health">Talk to a specialist</a>
@@ -80,11 +80,6 @@
           <select id="pet-kind">
             <option value="cat">Cat</option>
             <option value="dog">Dog</option>
-            <option value="rabbit">Rabbit</option>
-            <option value="hamster">Hamster</option>
-            <option value="bird">Bird</option>
-            <option value="reptile">Reptile</option>
-            <option value="fish">Fish</option>
             <option value="other">Other</option>
           </select>
         </label>
@@ -118,7 +113,7 @@
       <a class="quick" href="#/health">
         <span class="quick-icon" aria-hidden="true"><svg class="icon"><use href="#i-chat"/></svg></span>
         <strong>Ask a specialist</strong>
-        <span>Live chat and AI helper, any pet</span>
+        <span>Live chat and AI helper</span>
       </a>
       <a class="quick" href="#/shop">
         <span class="quick-icon" aria-hidden="true"><svg class="icon"><use href="#i-bag"/></svg></span>
@@ -152,7 +147,7 @@
     <header class="view-head">
       <p class="eyebrow">Health &amp; Care</p>
       <h1>Help, the moment you need it.</h1>
-      <p class="lede">Chat with a specialist, ask the AI helper about symptoms, book a visit, and keep your pet's records in one place, whether that is a cat, a dog, a rabbit or a bearded dragon.</p>
+      <p class="lede">Chat with a specialist, ask the AI helper about symptoms, book a visit, and keep your pet's records in one place.</p>
     </header>
 
     <div class="segmented" role="tablist" aria-label="Health tools">
@@ -168,7 +163,7 @@
           <div class="avatar-dot"><svg class="icon"><use href="#i-vet"/></svg></div>
           <div>
             <strong>Dr. Nour</strong>
-            <span class="muted">Veterinary specialist, every kind of pet · replies in a minute</span>
+            <span class="muted">Veterinary specialist · replies in a minute</span>
           </div>
           <span class="pill pill-live">Demo</span>
         </div>
@@ -191,7 +186,7 @@
         <p class="muted">Describe what you are seeing. The helper gives first steps and tells you when to go to a vet. It never diagnoses.</p>
         <div class="chat-log chat-log-ai" id="ai-log" aria-live="polite"></div>
         <form class="chat-form" id="ai-form">
-          <input type="text" id="ai-input" placeholder="e.g. my rabbit has not eaten since yesterday" aria-label="Describe the symptom" autocomplete="off">
+          <input type="text" id="ai-input" placeholder="e.g. my cat has not eaten since yesterday" aria-label="Describe the symptom" autocomplete="off">
           <button class="btn btn-primary" type="submit">Ask</button>
         </form>
         <div class="callout" id="ai-emergency">
@@ -242,7 +237,7 @@
     <header class="view-head">
       <p class="eyebrow">Vet Locator</p>
       <h1>Find the right clinic, fast.</h1>
-      <p class="lede">Real clinics in Cairo, grouped the way you would look for them: everything, open around the clock, your area, or the care you need.</p>
+      <p class="lede">Real clinics across Egypt, grouped the way you would look for them: your city and area, open around the clock, the care you need, or the animals they treat.</p>
     </header>
 
     <div class="vet-controls">
@@ -250,12 +245,28 @@
         <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
         <input type="search" id="vet-search" placeholder="Search by name, area or service" aria-label="Search clinics">
       </div>
-      <div class="chips" id="vet-chips" role="tablist" aria-label="Clinic filters"></div>
+      <div class="chips" id="vet-chips" role="tablist" aria-label="Clinic filters" hidden></div>
+      <div class="chip-row">
+        <span class="chip-row-label">City</span>
+        <div class="chips" id="vet-city-chips" role="group" aria-label="Filter by city"></div>
+      </div>
+      <div class="chip-row" id="vet-area-row" hidden>
+        <span class="chip-row-label">Area</span>
+        <div class="chips" id="vet-area-chips" role="group" aria-label="Filter by area"></div>
+      </div>
+      <div class="chip-row">
+        <span class="chip-row-label">Care</span>
+        <div class="chips" id="vet-care-chips" role="group" aria-label="Filter by care"></div>
+      </div>
+      <div class="chip-row">
+        <span class="chip-row-label">Species</span>
+        <div class="chips" id="vet-species-chips" role="group" aria-label="Filter by species"></div>
+      </div>
     </div>
 
     <p class="result-count" id="vet-count" aria-live="polite"></p>
     <div class="vet-grid" id="vet-grid"></div>
-    <p class="fineprint">Details were collected on 18 December 2026 from each clinic's own website or its Google listing, and each card links to its source. Hours and phone numbers change, so call before you travel, and in an emergency call the clinic while you are on the way.</p>
+    <p class="fineprint">Details were collected on 18 and 22 December 2026 from each clinic's own website, its social page or a listing, and every card links to the source it came from. A clinic only appears under a species if its own source names that animal, so some sit under All pets only. Hours and phone numbers change, so call before you travel, and in an emergency call the clinic while you are on the way.</p>
   </section>
 
   <!-- ===================== SHOP ===================== -->
