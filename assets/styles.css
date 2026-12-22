@@ -274,7 +274,7 @@ input:focus, select:focus, button:focus-visible, a:focus-visible {
 }
 .vet-card h3 { font-size: 1.05rem; margin: 0; }
 .vet-top { display: flex; align-items: start; justify-content: space-between; gap: .6rem; }
-.badge-open { background: var(--teal); color: #fff; font-size: .7rem; font-weight: 800; padding: .2rem .55rem; border-radius: 999px; white-space: nowrap; }
+.badge-open { background: var(--teal); color: var(--ink); font-size: .7rem; font-weight: 800; padding: .2rem .55rem; border-radius: 999px; white-space: nowrap; }
 .vet-area { font-size: .8rem; font-weight: 800; color: var(--sage); text-transform: uppercase; letter-spacing: .08em; }
 .vet-addr { font-size: .87rem; color: var(--ink-70); margin: 0; }
 .vet-tags { display: flex; gap: .3rem; flex-wrap: wrap; }
