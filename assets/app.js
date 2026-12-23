@@ -154,10 +154,10 @@ function renderTip() {
 const CHAT_REPLIES = [
   { match: /vomit|sick|throw/i, text: "How many times, and was there food or bile in it? If it is more than three times in an hour, or there is blood, go to a clinic tonight instead of waiting." },
   { match: /not eat|appetite|hungry/i, text: "A cat that stops eating for more than 24 hours needs to be seen, it can affect the liver quickly. For a dog, 24 hours is usually the limit too. Has he been drinking?" },
-  { match: /itch|scratch|skin|rash/i, text: "Where is it worst, and is there hair loss? Take a photo in daylight and check for fleas at the base of the tail. I can book you a skin check this week." },
-  { match: /vaccin|booster|shot/i, text: "Rabies and the core vaccines are yearly. Send me the date on the last certificate and I will put the booster in your reminders." },
+  { match: /itch|scratch|skin|rash/i, text: "Where is it worst, and is there hair loss? Take a photo in daylight and check for fleas at the base of the tail. In the live app a vet could book a skin check from here." },
+  { match: /vaccin|booster|shot/i, text: "Rabies and the core vaccines are yearly. In the live app the date on the last certificate would go straight into your reminders." },
   { match: /limp|leg|paw/i, text: "Check the paw for a cut or something stuck between the pads. If he will not put weight on it, or it started after a jump, that needs an X-ray." },
-  { match: /groom|nail|bath/i, text: "We have grooming slots with our collaborators this week. Which area are you in, and does your pet handle the dryer well?" },
+  { match: /groom|nail|bath/i, text: "In the live app grooming slots with partner clinics would show here. For now, tell me which area you are in and whether your pet handles the dryer well." },
   { match: /emergency|bleed|breath|collapse/i, text: "That sounds urgent. Do not wait for a reply here: open the Vet Locator, pick the 24/7 filter and call the clinic while you head over." }
 ];
 
@@ -184,7 +184,7 @@ const QUICK_QUESTIONS = ["My cat is not eating", "Vaccine schedule", "Book a gro
 
 function initChat() {
   const log = $("#chat-log");
-  addMsg(log, "Hi! I am Dr. Nour, on shift now. Tell me what is going on with your pet.", "them");
+  addMsg(log, "This is a demo chat. Tap a question below or type your own, and you will see a reply written in advance. Nothing here comes from a vet.", "them");
   const quick = $("#chat-quick");
   quick.innerHTML = QUICK_QUESTIONS.map((q) => `<button type="button">${esc(q)}</button>`).join("");
   quick.addEventListener("click", (e) => {

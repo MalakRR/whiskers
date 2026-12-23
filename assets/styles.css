@@ -231,6 +231,7 @@ input:focus, select:focus, button:focus-visible, a:focus-visible {
 .chat-form input { flex: 1; min-width: 0; }
 .chat-log-ai { max-height: 260px; margin-bottom: .8rem; }
 
+.demo-callout { margin-bottom: 1rem; }
 .callout {
   display: grid; gap: .2rem; padding: .8rem 1rem; border-radius: var(--radius-sm);
   background: rgba(253, 210, 6, .18); border-left: 4px solid var(--blush); font-size: .9rem;
