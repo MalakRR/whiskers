@@ -447,3 +447,26 @@ input:focus, select:focus, button:focus-visible, a:focus-visible {
 /* ---------- polish ---------- */
 .chat-log { min-height: 260px; }
 .hero-paw { width: 5rem; height: 5rem; }
+
+/* ---------- narrow-phone fit: nothing pushes the page sideways ---------- */
+.chat-card { grid-template-columns: minmax(0, 1fr); }
+.chat-card > * { min-width: 0; }
+.chat-head { flex-wrap: wrap; }
+.card, .card-head, .reminders li, .record-list li, .inline-form, .search-wrap,
+.chip-row, .gps-card, .compare-row, .quick, .two-col > * { min-width: 0; }
+.inline-form { flex-wrap: wrap; }
+.inline-form input { flex: 1 1 6rem; }
+.reminders li, .record-list li { flex-wrap: wrap; }
+.card-head { flex-wrap: wrap; }
+
+@media (max-width: 640px) {
+  .segmented {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%; max-width: 100%; border-radius: 1.2rem;
+  }
+  .seg {
+    border-radius: 999px; padding: .6rem .45rem;
+    text-align: center; line-height: 1.2; overflow-wrap: anywhere;
+  }
+  .segmented > .seg:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
