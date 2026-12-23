@@ -147,19 +147,22 @@
     </header>
 
     <div class="segmented" role="tablist" aria-label="Health tools">
-      <button class="seg is-active" data-panel="chat" type="button" role="tab" aria-selected="true">Live chat</button>
+      <button class="seg is-active" data-panel="chat" type="button" role="tab" aria-selected="true">Demo chat</button>
       <button class="seg" data-panel="ai" type="button" role="tab" aria-selected="false">AI medical helper</button>
       <button class="seg" data-panel="booking" type="button" role="tab" aria-selected="false">Book a visit</button>
       <button class="seg" data-panel="records" type="button" role="tab" aria-selected="false">Records</button>
     </div>
 
     <div class="panel is-active" data-panel="chat">
+      <div class="callout callout-alert demo-callout">
+        <strong>Demo chat. Every reply here is written in advance, not from a vet.</strong>
+        <span>No vet sees this chat. If your pet is unwell now, <a href="#/vets">find a clinic and call them</a> instead of waiting here.</span>
+      </div>
       <div class="card chat-card">
         <div class="chat-head">
-          <div class="avatar-dot"><svg class="icon"><use href="#i-vet"/></svg></div>
           <div>
-            <strong>Dr. Nour</strong>
-            <span class="muted">Veterinary specialist · replies in a minute</span>
+            <strong>Prepared replies</strong>
+            <span class="muted">A demonstration of the chat, not a real conversation</span>
           </div>
           <span class="pill pill-live">Demo</span>
         </div>
@@ -169,7 +172,7 @@
           <input type="text" id="chat-input" placeholder="Type your question…" aria-label="Message" autocomplete="off">
           <button class="btn btn-primary" type="submit">Send</button>
         </form>
-        <p class="fineprint">This is a demo conversation. In the live app a specialist on shift answers here, with your pet's record in front of them.</p>
+        <p class="fineprint">Nothing you type is sent anywhere and no vet reads it. In the live app a vet on shift would answer here, with your pet's record in front of them.</p>
       </div>
     </div>
 
