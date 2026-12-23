@@ -454,6 +454,7 @@ input:focus, select:focus, button:focus-visible, a:focus-visible {
 .chat-head { flex-wrap: wrap; }
 .card, .card-head, .reminders li, .record-list li, .inline-form, .search-wrap,
 .chip-row, .gps-card, .compare-row, .quick, .two-col > * { min-width: 0; }
+.card > *, .gps-card > * { min-width: 0; }
 .inline-form { flex-wrap: wrap; }
 .inline-form input { flex: 1 1 6rem; }
 .reminders li, .record-list li { flex-wrap: wrap; }
